@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>io.github.t70-pro-multi-os.himax-touch</string>
+    <key>CFBundleExecutable</key><string>T70EventService</string>
+    <key>CFBundleName</key><string>T70EventService</string>
+    <key>CFBundlePackageType</key><string>DEXT</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>0.1</string>
+    <key>IOKitPersonalities</key>
+    <dict>
+        <key>T70 Pro HX83132</key>
+        <dict>
+            <key>CFBundleIdentifier</key><string>io.github.t70-pro-multi-os.himax-touch</string>
+            <key>IOUserServerName</key><string>io.github.t70-pro-multi-os.himax-touch</string>
+            <key>IOClass</key><string>AppleUserHIDEventService</string>
+            <key>IOProviderClass</key><string>IOHIDInterface</string>
+            <key>IOUserClass</key><string>T70EventService</string>
+            <key>IOPropertyMatch</key>
+            <dict>
+                <key>Product</key><string>T70 Pro HX83132</string>
+                <key>Transport</key><string>I2C</string>
+                <key>PrimaryUsagePage</key><integer>13</integer>
+                <key>PrimaryUsage</key><integer>4</integer>
+            </dict>
+        </dict>
+    </dict>
+</dict>
+</plist>
