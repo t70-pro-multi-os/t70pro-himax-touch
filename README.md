@@ -15,7 +15,8 @@ wire format has not been established.
 | Layer | Evidence | Still needed |
 | --- | --- | --- |
 | Panel | G3D1 stock device tree and simulated MediaTek register/DMA transfers | Actual GPIO interrupt, panel power and bus ownership on T70 Pro |
-| XNU | AArch64 archive compiled for a Cortex-A55 baseline against the macOS 27.2 kernel headers | An ABI-matched IOHIDFamily, platform attachment and a kernel link and boot on the selected XNU |
+| iPadOS 17.7.11 | T70 QEMU board, retained I²C0, APDMA, original IOHIDFamily and four accepted reports with 1, 2, 1 and 0 active contacts | Physical input, screen alignment and user-space gestures |
+| macOS XNU | AArch64 archive compiled for a Cortex-A55 baseline against the macOS 27.2 kernel headers | Matching macOS IOHIDFamily and hardware validation |
 | DriverKit | IIG and an arm64e service linked against HIDDriverKit 27.2 | Compatible user space and CPU, entitlements, signing and service registration |
 | Contact events | Host replay with Apple's touch structures, ASan and UBSan | Verify display pairing and real gestures in WindowServer |
 
@@ -24,6 +25,13 @@ uses plain arm64. The extension has **not** run on the tablet. There is no
 flashable image, OS installation, touch injection or mouse-emulation program here.
 
 ## Data path
+
+The iPadOS 21H461 kernel uses [T70HimaxDevice.cpp](xnu/T70HimaxDevice.cpp).
+It starts after the platform driver validates the board handoff, handles
+68-byte events on a work loop and submits a single digitizer collection per
+frame. The build runs UniXNU's 207-slot IOHIDDevice audit against the selected
+family. The T70 QEMU test exercises this kernel path before root authentication.
+The following acquisition and report code also serves the macOS integration.
 
 1. [T70Panel.c](src/T70Panel.c) checks a retained HMXR handoff, an exclusive board
    lease, active IRQ and safe DMA buffers. It asks the existing MT6983 I²C core for
