@@ -18,6 +18,7 @@ T70HimaxHID *T70HimaxHID::publish(IOService *owner, T70Panel *bus, const char *u
         d->release();
         return nullptr;
     }
+    d->setName(T70_PRODUCT);
     if (!d->start(owner)) {
         d->detach(owner);
         d->release();

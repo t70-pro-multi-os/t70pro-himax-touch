@@ -1,4 +1,4 @@
-# T70 Pro Himax touchscreen
+# Himax HX83132 touchscreen
 
 This repository contains the HX83132 touchscreen input path for the
 [Teclast T70 Pro XNU port](https://github.com/t70-pro-multi-os/xnu-mtk/tree/t70pro).
@@ -45,7 +45,7 @@ The following acquisition and report code also serves the macOS integration.
    including the ID. It contains a record count and ten six-byte records. Each
    record carries tip, range, confidence, stable slot ID and two little-endian
    axes. Feature report 2 advertises a ten-contact maximum.
-4. [T70EventService](driverkit/T70EventService.cpp) matches the T70 I²C product
+4. [T70EventService](driverkit/T70EventService.cpp) matches the Himax HX83132 I²C product
    only. It uses [IOUserHIDEventService](https://developer.apple.com/documentation/hiddriverkit/iouserhideventservice)
    to dispatch one array of normalized `IOHIDDigitizerTouchData` per changed
    frame. The display pairing follows the [UniXNU macOS profile](https://unixnu.com/porting/macos).

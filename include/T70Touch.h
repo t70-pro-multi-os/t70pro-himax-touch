@@ -16,7 +16,7 @@ typedef struct { uint16_t x, y; uint8_t down; } T70Point;
 typedef struct { T70Point slot[T70_SLOTS]; } T70Frame;
 typedef struct { uint8_t bytes[T70_SIZE]; } T70Report;
 
-#define T70_PRODUCT "T70 Pro HX83132"
+#define T70_PRODUCT "Himax HX83132"
 #define T70_DISPLAY_UUID "displayUUID"
 int T70ValidUUID(const char *uuid);
 

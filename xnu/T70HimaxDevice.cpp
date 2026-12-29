@@ -35,7 +35,7 @@ class T70HimaxDevice : public IOHIDDevice {
         if (++accepted <= 4) {
             unsigned active = 0;
             for (auto &point : frame.slot) active += point.down;
-            IOLog("T70 Himax: IOHID accepted report %u, contacts %u\n", accepted, active);
+            IOLog("HX83132: IOHID accepted report %u, contacts %u\n", accepted, active);
         }
         return true;
     }
@@ -54,7 +54,7 @@ class T70HimaxDevice : public IOHIDDevice {
         }
         if (status == T70UnsafeDMA || status == T70Unavailable) {
             device->submit(T70Frame{});
-            IOLog("T70 Himax: controller no longer available (%u)\n", status);
+            IOLog("HX83132: controller no longer available (%u)\n", status);
             return;
         }
         source->setTimeoutMS(device->errors || device->retry ? 30 : 8);
@@ -74,6 +74,7 @@ public:
 
     bool start(IOService *owner) override
     {
+        setName(T70_PRODUCT);
         loop = IOWorkLoop::workLoop();
         if (!loop || !T70Ready(panel) || !setProperty("HIDDefaultBehavior", true) ||
             !setProperty("Built-In", true) || !setProperty("DisplayIntegrated", true) ||
